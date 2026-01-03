@@ -1,0 +1,270 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(#ffd1dc,#ffe6ec);
+  color:#7a1f2b;
+  text-align:center;
+}
+
+.screen{
+  display:none;
+  min-height:100vh;
+  padding:30px 20px;
+}
+.active{display:block}
+
+h1{font-size:26px}
+p{font-size:16px;line-height:1.7}
+
+.buttons{
+  margin-top:30px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+.btn{
+  background:#ffb6c1;
+  border:none;
+  padding:14px 36px;
+  border-radius:40px;
+  font-size:18px;
+  font-weight:700;
+  color:#7a1f2b;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+.cat{width:190px;margin:25px auto}
+.icon{width:160px;margin:25px auto;cursor:pointer}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+  max-width:360px;
+  margin:30px auto;
+}
+.grid img{width:100%;cursor:pointer}
+
+.photo{
+  width:90%;
+  max-width:300px;
+  border-radius:20px;
+  margin:15px auto;
+}
+
+.back{
+  margin-top:25px;
+  text-decoration:underline;
+  cursor:pointer;
+  font-size:14px;
+}
+
+/* Envelope */
+.envelope-wrap{
+  position:relative;
+  width:220px;
+  margin:20px auto;
+}
+.envelope-open{
+  animation:openEnv 1s forwards;
+}
+@keyframes openEnv{
+  from{transform:rotateX(0)}
+  to{transform:rotateX(180deg)}
+}
+
+/* Letter */
+.letter-box{
+  max-height:55vh;
+  overflow-y:auto;
+  background:#fff;
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+  text-align:left;
+  margin-top:20px;
+}
+
+/* Animations */
+.heart{
+  position:fixed;
+  font-size:20px;
+  animation:floatUp 3s forwards;
+}
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-140px);opacity:0}
+}
+
+.sparkle{
+  position:fixed;
+  animation:sparkle 1.5s forwards;
+}
+@keyframes sparkle{
+  from{transform:scale(0);opacity:1}
+  to{transform:scale(1.5);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- QUIZ -->
+<div class="screen active" id="quiz">
+  <h1>🎀 I have something for you 😝 🎀</h1>
+  <p>🎀 First tell me… do you love me? 🎀</p>
+  <div class="buttons">
+    <button class="btn" onclick="go('yes')">YES 🎀</button>
+    <button class="btn" onclick="go('no')">NO 😤 🎀</button>
+  </div>
+</div>
+
+<!-- NO -->
+<div class="screen" id="no">
+  <img src="images/cat-no.png" class="cat">
+  <h1>🎀 How dare you say no 😾 🎀</h1>
+  <button class="btn" onclick="go('quiz')">TRY AGAIN 🎀</button>
+</div>
+
+<!-- YES -->
+<div class="screen" id="yes">
+  <img src="images/cat-yes.png" class="cat">
+  <h1>🎀 I knew it 😝 🎀</h1>
+  <p>🎀 Click the gift 🎀</p>
+  <img src="images/gift.png" class="icon" onclick="go('gifts')">
+</div>
+
+<!-- GIFTS -->
+<div class="screen" id="gifts">
+  <h1>🎀 Choose your surprise 🎁 🎀</h1>
+  <div class="grid">
+    <img src="images/envelope.png" onclick="openLetter()">
+    <img src="images/camera.png" onclick="go('camera')">
+    <img src="images/flowers.png" onclick="go('flowers')">
+  </div>
+  <div class="back" onclick="go('yes')">🎀 ← Back 🎀</div>
+</div>
+
+<!-- LETTER -->
+<div class="screen" id="letter">
+  <h1>🎀 My Letter 💌 🎀</h1>
+
+  <div class="envelope-wrap">
+    <img src="images/envelope.png" id="env" class="icon" onclick="openEnv()">
+  </div>
+
+  <div class="letter-box" id="letterText" style="display:none">
+    <p>
+      My love,<br><br>
+      Before you came into my life, I was at my lowest. I wasn’t really living I was just existing. I didn’t see a purpose, and I didn’t care much about what came next. Life felt heavy and empty in ways I can’t fully explain.
+But the moment you walked into my life, everything began to change. You gave me a reason to live again. It felt like I was given a new purpose, a fresh start, and a reason to believe in tomorrow. I started living my life again truly living it.
+From the very first day I met you, something inside me shifted. I felt like I had known you for years. You made me feel safe, understood, and at home in a way no one ever had before. You changed everything from the very beginning.
+Because of you, I started improving myself. I wanted to become better not just for me, but for you. Every effort I make, every step forward I take, is so that you get the best version of me. You became my motivation, my strength, and my reason to grow.
+You made me feel like I exist, like I matter, like I have value in this world and that someone could love me so deeply. Even now, it feels unreal, like a beautiful dream I still can’t fully believe. All the relationships that failed before finally make sense, because they led me to you.
+You are the first person who has loved me the way my mother does. I never expected to experience that kind of love from anyone else. I hold you and my mother in the same place in my heart with the same respect, care, and unconditional love.
+I have never loved or respected anyone the way I love and respect you. I love everything about you your smile, your eyes, your hands, your lips every little detail that makes you you. Even when I’m away, my thoughts are always with you.
+Yes, sometimes we fight. Sometimes we get angry at each other, misunderstand each other, or say things we don’t mean. But no matter what happens, we will always fix everything. We will talk, we will heal, and we will choose each other every single time. Leaving is never an option for us not now, not ever.
+Distance may separate us physically, but our love is stronger than that. I want to put you first in every part of my life, in every situation, because loving you is the easiest and most natural thing I’ve ever done.
+Never doubt yourself. You are beyond perfect to me. You are my best friend, my safe place, my partner, my family, and the love of my life.
+You are not just a chapter in my story.
+You are the last love of my life.
+And if I ever get married, it will be to you and only you.
+ Iloveyousmmycena💝.
+      
+      
+      
+      
+  
+ 
+      <br><br>
+     
+    </p>
+  </div>
+
+  <div class="back" onclick="go('gifts')">🎀 ← Back 🎀</div>
+</div>
+
+<!-- CAMERA -->
+<div class="screen" id="camera">
+  <h1>🎀 Us 📸 🎀</h1>
+  <img src="images/photo1.jpg" class="photo">
+
+  <p>From the very first day I met you and talked to you, something felt different. It felt like I had known you for years. I became comfortable with you so naturally more than I ever had with anyone who was once a stranger. You felt like home.
+We grew close so quickly, and honestly, that was strange for me, because I’ve never opened up or felt this safe with someone so fast. I still remember you telling me that you were a man hater and I laugh every time I think about it.
+But the best part of everything was that night when we both got to know that we liked each other. That night is, without a doubt, my favorite night of my life.
+You came into my life so suddenly and so early, and somehow, you became my everything. Truly everything. I’m grateful that I met you when I did, and even more grateful that I was the first one to confess my love to you.
+My love you are the best chapter of my life, and you always will be.</p>
+  <div class="back" onclick="go('gifts')">🎀 ← Back 🎀</div>
+</div>
+
+<!-- FLOWERS = ENDING -->
+<div class="screen" id="flowers">
+  <h1>🎀 For You 🌸 🎀</h1>
+  <img src="images/flower-pic.jpg" class="photo">
+  <p>
+    As long as I’m alive,<br>
+    you will never be unloved.<br><br>
+    On my worst days,<br>
+    my best days,<br>
+    and every day in between <br><br>
+    my heart will always choose you.
+  </p>
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  sparkles();
+}
+
+function openLetter(){
+  go('letter');
+}
+
+function openEnv(){
+  document.getElementById('env').classList.add('envelope-open');
+  document.getElementById('letterText').style.display='block';
+  hearts();
+}
+
+function hearts(){
+  for(let i=0;i<14;i++){
+    let h=document.createElement('div');
+    h.className='heart';
+    h.innerHTML='❤️';
+    h.style.left=Math.random()*100+'%';
+    h.style.bottom='20%';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+  }
+}
+
+function sparkles(){
+  for(let i=0;i<8;i++){
+    let s=document.createElement('div');
+    s.className='sparkle';
+    s.innerHTML='✨';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*80+'%';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1500);
+  }
+}
+</script>
+
+</body>
+</html>
